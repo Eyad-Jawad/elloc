@@ -1,6 +1,5 @@
 #include <criterion/criterion.h>
 #include <criterion/parameterized.h>
-#include <criterion/logging.h>
 #include "../src/elloc.h"
 
 ParameterizedTestParameters(test_elloc_interface, test_with_int) {
