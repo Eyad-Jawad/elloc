@@ -5,6 +5,7 @@
 #include <unistd.h>
 #include <stdalign.h>
 #include <stdint.h>
+#include <pthread.h>
 
 #include "rb_tree.h"
 
@@ -26,6 +27,8 @@ extern rb_tree *root;
 
 char *elloc(long long int given_size);
 int efree(char *location);
+char *_elloc(long long int given_size);
+int _efree(char *location);
 int extend_heap(size_t needed);
 void split_chunk(rb_tree *chunk, size_t size);
 int merge_chunk(rb_tree *chunk);

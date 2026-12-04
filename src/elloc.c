@@ -9,8 +9,26 @@ metadata mtda = {
     .heap_end = NULL,
 };
 
+static pthread_mutex_t elloc_lock = PTHREAD_MUTEX_INITIALIZER;
 
-char *elloc(long long int given_size) {
+static char *elloc_unlocked(long long given_size) { return _elloc(given_size); }
+static int efree_unlocked(char *location) { return _efree(location); }
+
+char *elloc(long long given_size) {
+    pthread_mutex_lock(&elloc_lock);
+    char *p = elloc_unlocked(given_size);
+    pthread_mutex_unlock(&elloc_lock);
+    return p;
+}
+
+int efree(char *location) {
+    pthread_mutex_lock(&elloc_lock);
+    int r = efree_unlocked(location);
+    pthread_mutex_unlock(&elloc_lock);
+    return r;
+}
+
+char *_elloc(long long int given_size) {
     if (given_size <= 0)
         return NULL;
 
@@ -81,7 +99,7 @@ char *elloc(long long int given_size) {
     }
 }
 
-int efree(char *location) {
+int _efree(char *location) {
     /*
      * 0 = success
      * 1 = invalid pointer

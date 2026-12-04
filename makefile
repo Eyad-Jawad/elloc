@@ -2,15 +2,15 @@ CC = gcc
 
 CFLAGS = -Wall -Wextra -Werror -g
 MEMORYFLAGS = -fsanitize=address -fno-omit-frame-pointer
-RELEASEFLAGS = -Wall -Wextra -O2 -g
-LIBS = -lcriterion
+RELEASEFLAGS = -Wall -Wextra -O3
+LIBS = -lcriterion -pthread
 
 TARGET = app
 RELEASETARGET = app_release
 TESTTARGET = test_runner
 
 SRCS = $(wildcard src/*.c)
-TESTSRCS = $(wildcard tests/*.c) $(filter-out src/main.c, $(wildcard src/*.c))
+TESTSRCS = $(wildcard tests/*.c) $(filter-out src/bench.c, $(wildcard src/*.c))
 
 .PHONY: all release test clean
 
